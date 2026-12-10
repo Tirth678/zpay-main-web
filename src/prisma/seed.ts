@@ -1,9 +1,9 @@
 import { db } from "./db.ts";
 
 const users = [
-  { email: "alice@prisma.io", username: "alice", name: "Alice" },
-  { email: "bob@prisma.io", username: "bob", name: "Bob" },
-  { email: "carol@prisma.io", username: "carol", name: "Carol" },
+  { username: "alice", password: "password-alice" },
+  { username: "bob", password: "password-bob" },
+  { username: "carol", password: "password-carol" },
 ];
 
 let pendingSeed: Promise<void> | undefined;
@@ -13,7 +13,7 @@ async function runSeed(): Promise<void> {
     await db.orm.public.User.upsert({
       create: user,
       update: {},
-      conflictOn: { email: user.email },
+      conflictOn: { username: user.username },
     });
   }
 }

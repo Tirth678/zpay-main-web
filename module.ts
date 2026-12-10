@@ -1,18 +1,16 @@
-import { appRoot, resolve } from "@prisma/composer";
+import { appRoot } from "@prisma/composer";
 import { postgres } from "@prisma/composer-prisma-cloud/orm";
 
 import { appContract } from "./src/prisma/composer.ts";
 import app from "./service.ts";
 
-export default appRoot("server", ({ environment, provision }) => {
+export default appRoot("server", ({ provision }) => {
   const database = provision(
     postgres({
       name: "database",
       contract: appContract,
       config: "./prisma.config.ts",
-      targetRef: resolve([environment.name], ([name]) =>
-        name === "production" ? "production" : "@contract",
-      ),
+      targetRef: "@contract",
     }),
     { id: "database" },
   );
