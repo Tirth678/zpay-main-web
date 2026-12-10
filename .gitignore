@@ -8,3 +8,5 @@ dist/
 /.cursor
 /.claude
 /.agents
+.prisma-composer/
+.alchemy/
