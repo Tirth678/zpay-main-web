@@ -1,0 +1,70 @@
+// use prisma-8
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Stock {
+  id     Int     @id @default(autoincrement())
+  title  String
+  symbol String  @unique
+  orders Order[]
+  fills  Fill[]
+}
+
+model Order {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  stockId   Int
+  side      Side
+  type      OrderType
+  price     Int?                    
+  qty       Int
+  filledQty Int       @default(0)
+  status    Status    @default(OPEN)
+  createdAt DateTime  @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  stock Stock @relation(fields: [stockId], references: [id])
+
+  buyFills  Fill[] @relation("BuyOrder")
+  sellFills Fill[] @relation("SellOrder")
+
+  @@index([userId])
+  @@index([stockId, status])  
+}
+
+model Fill {
+  id          Int      @id @default(autoincrement())
+  stockId     Int
+  price       Int
+  qty         Int
+  buyOrderId  Int
+  sellOrderId Int
+  createdAt   DateTime @default(now())
+
+  stock     Stock @relation(fields: [stockId], references: [id])
+  buyOrder  Order @relation("BuyOrder", fields: [buyOrderId], references: [id])
+  sellOrder Order @relation("SellOrder", fields: [sellOrderId], references: [id])
+}
+
+enum Side {
+  BUY
+  SELL
+}
+
+enum OrderType {
+  LIMIT
+  MARKET
+}
+
+enum Status {
+  OPEN
+  PARTIALLY_FILLED
+  FILLED
+  CANCELLED
+}

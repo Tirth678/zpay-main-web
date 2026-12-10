@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+/.alchemy
+/.prisma-composer
+/.md
+/.devin
+/.cursor
+/.claude
+/.agents
